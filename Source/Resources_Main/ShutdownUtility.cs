@@ -156,42 +156,43 @@ namespace WVC_WorkModes
 
 		public static bool TryFindRandomMechShutdownZone(List<Zone> zones, Pawn pawn, Map map, MechanoidWorkType workModeType, out IntVec3 result)
 		{
-			zones.Shuffle();
-			for (int i = 0; i < zones.Count; i++)
+			//zones.Shuffle();
+			//for (int i = 0; i < zones.Count; i++)
+			//{
+			//	if (zones[i] is Zone_MechanoidShutdown shutZone && MechanoidWorkTypeIsCorrect(shutZone, workModeType, pawn))
+			//	{
+			//		if (TryFindRandomMechShutdownZone(shutZone.Cells, pawn, map, out result))
+			//		{
+			//			return true;
+			//		}
+			//	}
+			//}
+			if (zones.TryRandomElement(zone => zone is Zone_MechanoidShutdown shutZone && MechanoidWorkTypeIsCorrect(shutZone, workModeType, pawn), out Zone targetZone))
 			{
-				if (zones[i] is Zone_MechanoidShutdown shutZone && MechanoidWorkTypeIsCorrect(shutZone, workModeType, pawn))
+				if (TryFindRandomMechShutdownZone(targetZone.Cells, pawn, map, out result))
 				{
-					//List<IntVec3> cells = shutZone.Cells;
-					//cells.Shuffle();
-					//foreach (IntVec3 cell in cells)
-					//{
-					//	if (CanSelfShutdown(cell, pawn, map, false))
-					//	{
-					//		result = cell;
-					//	}
-					//}
-					if (TryFindRandomMechShutdownZone(shutZone.Cells, pawn, map, out result))
-					{
-						return true;
-					}
+					return true;
 				}
 			}
-			// return TryFindAnyMechShutdownZone(zones, pawn, map, workModeType, out result);
 			result = pawn.Position;
 			return false;
 		}
 
 		public static bool TryFindRandomMechShutdownZone(List<IntVec3> targetCells, Pawn pawn, Map map, out IntVec3 result)
 		{
-			List<IntVec3> cells = targetCells;
-			cells.Shuffle();
-			foreach (IntVec3 cell in cells)
+			//List<IntVec3> cells = targetCells;
+			//cells.Shuffle();
+			//foreach (IntVec3 cell in cells)
+			//{
+			//	if (CanSelfShutdown(cell, pawn, map, false))
+			//	{
+			//		result = cell;
+			//		return true;
+			//	}
+			//}
+			if (targetCells.TryRandomElement(cell => CanSelfShutdown(cell, pawn, map, false), out result))
 			{
-				if (CanSelfShutdown(cell, pawn, map, false))
-				{
-					result = cell;
-					return true;
-				}
+				return true;
 			}
 			result = pawn.Position;
 			return false;
