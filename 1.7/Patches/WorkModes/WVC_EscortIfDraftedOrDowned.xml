@@ -41,7 +41,7 @@
 						  <li Class="JobGiver_GetEnergy_Charger" />
 						  <!-- Go to smart charge -->
 						  <li Class="WVC_WorkModes.JobGiver_GetEnergy_Charger">
-							<tickInterval>120</tickInterval>
+							<tickInterval>380</tickInterval>
 							<subNodes>
 							  <li Class="ThinkNode_SubtreesByTag">
 								<insertTag>WVC_WM_PostGetEnergySmart</insertTag>
@@ -55,7 +55,7 @@
 							  </li>
 							  <!-- Shutdown Short -->
 							  <li Class="WVC_WorkModes.JobGiver_GetEnergy_SelfShutdown">
-								<tickInterval>180</tickInterval>
+								<tickInterval>240</tickInterval>
 								<forced>true</forced>
 							  </li>
 							</subNodes>
