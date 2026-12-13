@@ -22,7 +22,7 @@
 				  </li>
 				  <!-- Go to smart charge -->
 				  <li Class="WVC_WorkModes.JobGiver_GetEnergy_Charger">
-					<tickInterval>120</tickInterval>
+					<tickInterval>240</tickInterval>
 					<subNodes>
 					  <!-- Go to spot -->
 					  <!-- <li Class="WVC_WorkModes.JobGiver_GoToClosetShutdownSpot"> -->

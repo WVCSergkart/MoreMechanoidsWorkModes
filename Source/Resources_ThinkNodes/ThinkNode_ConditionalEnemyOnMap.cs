@@ -60,7 +60,7 @@ namespace WVC_WorkModes
 				//	return true;
 				//}
 				//return false;
-				return pawn.Map.attackTargetsCache.GetPotentialTargetsFor(pawn).Any(target => !target.ThreatDisabled(pawn) && (target is Pawn enemy && enemy.CanReach(pawn, PathEndMode.OnCell, Danger.Deadly) && enemy.IsCombatant() || target is Thing thing && pawn.CanReach(thing, PathEndMode.OnCell, Danger.Deadly) && !thing.IsForbidden(pawn)));
+				return pawn.Map.attackTargetsCache.GetPotentialTargetsFor(pawn).Any(target => !target.ThreatDisabled(pawn) && (target is Pawn enemy && enemy.CanReach(pawn, PathEndMode.OnCell, Danger.Deadly) && enemy.IsCombatant() || target is Thing thing && pawn.CanReach(thing, PathEndMode.OnCell, Danger.Deadly) && !thing.IsForbidden(pawn) && !thing.Fogged()));
 			}
 		}
 
